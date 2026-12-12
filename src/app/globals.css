@@ -241,17 +241,50 @@
     opacity: 0.2;
   }
 }
+/* Minimal animated edge button */
+.glow-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5px;
+  border-radius: 14px;
+  background: rgba(245, 165, 36, 0.25);
+}
 
-/* ---------- Reduced motion (keep unlayered so it always wins) ---------- */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+.glow-btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    transparent 0deg,
+    transparent 300deg,
+    #f5a524 340deg,
+    transparent 360deg
+  );
+  transform: translate(-50%, -50%);
+  animation: edge-line 5s linear infinite;
+}
+
+.glow-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glow-btn > button:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: -5px;
+}
+
+@keyframes edge-line {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-btn::before {
+    animation: none;
   }
 }

@@ -6,6 +6,7 @@ import DownloadBrochureButton from "@/components/DownloadResourceButton";
 import Mentors from "@/components/Mentors";
 import ContactForm from "@/components/ContactForm";
 import FAQ from "@/components/QuickAns";
+import DemoClassButton from "@/components/DemoClassBtn";
 export const metadata = {
   title: "Home",
   description:
@@ -126,57 +127,16 @@ export default function HomePage() {
                 A 4-week live online classes that change how your child sees and
                 uses AI. <br></br> They learn how AI works, how to ask better
                 questions, and how to use it safely.{" "}
-                <span className="italic">(for Class 4–9)</span>
+                <span className="italic"></span>
                 <br></br>
                 {/* <span className="font-semibold text-white">
                   FREE book included.
                 </span> */}
               </p>
               <div className="mb-8">
-                <div className="glass-card w-full max-w-md p-5 sm:p-6">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
-                    Early bird offer
-                  </span>
-
-                  <div className="mt-4 flex flex-wrap items-end gap-x-3 gap-y-1">
-                    <p className="text-4xl font-semibold leading-none tracking-tight sm:text-5xl">
-                      <span className="sr-only">Offer price </span>
-                      {formatINR(PRICE_OFFER)}
-                    </p>
-                    <p className="pb-1 text-lg text-white/60 sm:text-xl">
-                      <span className="sr-only">Original price </span>
-                      <s>{formatINR(PRICE_ORIGINAL)}</s>
-                    </p>
-                    <p className="pb-1 text-sm font-medium text-[var(--color-accent)]">
-                      Save {SAVE_PERCENT}%
-                    </p>
-                  </div>
-
-                  <Link
-                    href="/enroll"
-                    className="btn-primary mt-5 w-full text-center leading-snug"
-                  >
-                    Book your child&apos;s seat now
-                  </Link>
-
-                  <p className="mt-3 flex items-center justify-center gap-2 text-sm text-white/80">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z" />
-                      <path d="M3 8l9 5 9-5M12 13v8" />
-                    </svg>
-                    Book delivered FREE at home
-                  </p>
-                </div>
+                <div className="glass-card !rounded-xl w-full max-w-md p-2 sm:p-1">
+  <DemoClassButton />
+</div>
 
                 <DownloadBrochureButton
                   label="Download brochure"
