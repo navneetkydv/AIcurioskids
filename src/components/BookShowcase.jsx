@@ -22,7 +22,7 @@ export default function BookShowcase({ showBookLink = false }) {
           <div className="relative flex flex-col items-center">
             <div className="book-float">
               <Image
-                src="/cover.jpg"
+                src="/book/main.webp"
                 alt="Cover of our book"
                 width={420}
                 height={560}

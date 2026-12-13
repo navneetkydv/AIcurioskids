@@ -9,7 +9,7 @@ import { bookOrderSchema, INDIAN_STATES } from "@/lib/bookValidations";
 import {
   BOOK_TITLE,
   BOOK_PRICE_INR,
-  BOOK_OFFER_PRICE_INR,
+  BOOK_MRP_INR,
   BOOK_SAVE_PERCENT,
 } from "@/lib/book";
 import { getStoredUTM } from "@/components/UTMCapture";
@@ -81,7 +81,7 @@ export default function BookOrderForm() {
       }
 
       trackMetaEvent("InitiateCheckout", {
-        value: BOOK_OFFER_PRICE_INR,
+        value: BOOK_PRICE_INR,
         currency: "INR",
       });
       setStatus("paying");
@@ -122,7 +122,7 @@ export default function BookOrderForm() {
               });
               setStatus("success");
               trackMetaEvent("Purchase", {
-                value: BOOK_OFFER_PRICE_INR,
+                value: BOOK_PRICE_INR,
                 currency: "INR",
               });
               window.scrollTo({ top: 0, behavior: "smooth" });
@@ -204,7 +204,7 @@ export default function BookOrderForm() {
 <div className="flex items-center justify-between gap-4 rounded-xl bg-[var(--color-section)] p-2 md:p-4">
   <div className="flex items-center gap-4 min-w-0">
     <img
-      src="/cover.jpg"
+      src="/book/main.webp"
       alt={`${BOOK_TITLE} cover`}
       width={80}
       height={112}
@@ -224,7 +224,7 @@ export default function BookOrderForm() {
       ₹{BOOK_PRICE_INR.toLocaleString("en-IN")}
     </span>
     <span className="text-2xl font-semibold text-[var(--color-primary)]">
-      ₹{BOOK_OFFER_PRICE_INR.toLocaleString("en-IN")}
+      ₹{BOOK_PRICE_INR.toLocaleString("en-IN")}
     </span>
   </div>
 </div>
@@ -370,7 +370,7 @@ export default function BookOrderForm() {
               ? "Opening payment…"
               : status === "verifying"
                 ? "Confirming payment…"
-                : `Pay ₹${BOOK_OFFER_PRICE_INR.toLocaleString("en-IN")} securely`}
+                : `Pay ₹${BOOK_PRICE_INR.toLocaleString("en-IN")} securely`}
         </button>
 
         <p className="text-center text-xs text-[var(--color-muted)]">

@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: ["10.250.174.163"],
+  allowedDevOrigins: ['10.162.105.163'],
   images: {
     formats: ["image/avif", "image/webp"],
   },

@@ -2,8 +2,8 @@ import BookOrderForm from "@/components/BookOrderForm";
 import { Truck, PackageCheck, ShieldCheck, MapPin } from "lucide-react";
 import {
   BOOK_TITLE,
+  BOOK_MRP_INR,
   BOOK_PRICE_INR,
-  BOOK_OFFER_PRICE_INR,
   BOOK_SAVE_PERCENT,
 } from "@/lib/book";
 
@@ -32,10 +32,10 @@ export default function BookOrderPage() {
             </span>
             <span>
               <span className="text-white/70 line-through">
-                ₹{BOOK_PRICE_INR.toLocaleString("en-IN")}
+                ₹{BOOK_MRP_INR.toLocaleString("en-IN")}
               </span>{" "}
               <span className="font-semibold">
-                ₹{BOOK_OFFER_PRICE_INR.toLocaleString("en-IN")}
+                ₹{BOOK_PRICE_INR.toLocaleString("en-IN")}
               </span>
             </span>
           </div>

@@ -173,7 +173,7 @@ export default function HomePage() {
             <div className="order-1 md:order-2 relative">
               <div className="relative aspect-[4/3] md:aspect-square max-w-md mx-auto md:max-w-none rounded-2xl overflow-hidden shadow-soft bg-white/10 border border-white/15">
                 <Image
-                  src="/hero.png"
+                  src="/hero.webp"
                   alt="Children learning AI — Class 5 to 8 students exploring technology together"
                   fill
                   priority
