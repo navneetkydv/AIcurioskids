@@ -9,7 +9,7 @@ export default function RefundPage() {
       <div className="container-narrow prose-muted">
        
         <h1 className="text-3xl text-primary mb-6">Refund Policy</h1>
-        <p className="text-sm mb-8">Last updated: [November 2026]</p>
+        <p className="text-sm mb-8">Last updated: [December, 2026]</p>
 
         <h2 className="text-xl text-primary mt-8 mb-3">1. Overview</h2>
         <p>

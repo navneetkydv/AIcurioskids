@@ -9,7 +9,7 @@ export default function TermsPage() {
       <div className="container-narrow prose-muted">
 
         <h1 className="text-3xl text-primary mb-6">Terms of Service</h1>
-        <p className="text-sm mb-8">Last updated: [November, 2026]</p>
+        <p className="text-sm mb-8">Last updated: [December, 2026]</p>
 
         <h2 className="text-xl text-primary mt-8 mb-3">1. Agreement</h2>
         <p>
@@ -19,7 +19,7 @@ export default function TermsPage() {
 
         <h2 className="text-xl text-primary mt-8 mb-3">2. Eligibility</h2>
         <p>
-          The course is for students in Class 4-9. Enrollment must be completed by a parent or
+          The course is for school students. Enrollment must be completed by a parent or
           legal guardian who has authority to consent to the child&apos;s participation.
         </p>
 
@@ -38,7 +38,7 @@ export default function TermsPage() {
 
         <h2 className="text-xl text-primary mt-8 mb-3">5. Intellectual property</h2>
         <p>
-          Course materials, workbook content, and website content are owned by AIcuriosKids or its
+          Course materials, workbook content, and website content are owned by Rugdi Innovations (AI curios kids) or its
           licensors. You may use them for personal learning only; redistribution or commercial use
           is not permitted.
         </p>
