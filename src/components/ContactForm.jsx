@@ -9,7 +9,7 @@ import { getStoredUTM } from "@/components/UTMCapture";
 
 export default function ContactForm({
   whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "91XXXXXXXXXX",
-  email = "hello@aicurioskids.in",
+  email = "admin@aicurioskids.in",
   showContactLinks = true,
   className = "",
 }) {

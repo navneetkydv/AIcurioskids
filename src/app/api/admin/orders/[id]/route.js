@@ -1,7 +1,7 @@
 import { NextResponse, after } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getServiceSupabase } from "@/lib/supabase";
-import { TRANSITIONS } from "@/lib/orderStatus";
+import { nextStatuses } from "@/lib/orderStatus";
 import { sendBookShippedEmail } from "@/lib/bookOrders";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -36,6 +36,7 @@ export async function PATCH(req, { params }) {
   }
   if (!order) return bad("Order not found", 404);
 
+  const isCod = order.payment_method === "cod";
   const now = new Date().toISOString();
   const updates = { updated_at: now };
 
@@ -63,17 +64,22 @@ export async function PATCH(req, { params }) {
   const statusChanged = nextStatus !== order.status;
 
   if (statusChanged) {
-    if (!(TRANSITIONS[order.status] || []).includes(nextStatus)) {
+    if (!nextStatuses(order).includes(nextStatus)) {
       return bad(`An order that is "${order.status}" cannot be changed to "${nextStatus}"`);
     }
     updates.status = nextStatus;
+
     if (nextStatus === "shipped") {
       updates.shipped_at = order.shipped_at || now;
       updates.delivered_at = null;
+      if (isCod && order.status === "delivered") updates.paid_at = null; // undo "cash collected"
     }
-    if (nextStatus === "delivered") updates.delivered_at = now;
-    if (nextStatus === "paid") {
-      updates.shipped_at = null;
+    if (nextStatus === "delivered") {
+      updates.delivered_at = now;
+      if (isCod) updates.paid_at = now; // cash collected on delivery
+    }
+    if (nextStatus === "paid" || nextStatus === "cod") {
+      updates.shipped_at = null; // undo "shipped"
       updates.delivered_at = null;
     }
   }

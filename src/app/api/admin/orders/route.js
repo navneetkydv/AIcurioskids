@@ -21,8 +21,8 @@ export async function GET(req) {
     .order("created_at", { ascending: false })
     .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
 
-  if (status && STATUSES.includes(status)) query = query.eq("status", status);
-
+if (status === "to_ship") query = query.in("status", ["paid", "cod"]);
+else if (status && STATUSES.includes(status)) query = query.eq("status", status);
   if (q) {
     // Keep only characters that are safe inside a PostgREST filter string
     const s = q.replace(/[^a-zA-Z0-9@.+\- ]/g, "");

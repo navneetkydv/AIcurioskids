@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <h2 className="text-xl text-primary mt-8 mb-3">1. Who we are</h2>
         <p>
           AIcuriosKids (&quot;we&quot;, &quot;us&quot;) operates this website and the 4-week live AI course.
-          Contact: [hello@aicurioskids.in].
+          Contact: [admin@aicurioskids.in].
         </p>
 
         <h2 className="text-xl text-primary mt-8 mb-3">2. Data we collect</h2>
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
         <p>
           Enrollment and payment records are retained as required for accounting, legal obligations,
           and course delivery. Contact leads may be retained for a limited period for follow-up.
-          You may request deletion of personal data by emailing hello@aicurioskids.in; we will respond within a
+          You may request deletion of personal data by emailing admin@aicurioskids.in; we will respond within a
           reasonable time subject to legal retention requirements.
         </p>
 
@@ -62,7 +62,7 @@ export default function PrivacyPage() {
         <p>
           We process minimal data about children solely to deliver the course, based on parental
           consent. Parents may request access, correction, or deletion of their child&apos;s data
-          by contacting hello@aicurioskids.in.
+          by contacting admin@aicurioskids.in.
         </p>
 
         <h2 className="text-xl text-primary mt-8 mb-3">8. Changes</h2>

@@ -24,6 +24,7 @@ export const bookOrderSchema = z.object({
   address_line1: z.string().trim().min(5, "Enter your address").max(120),
   address_line2: z.string().trim().max(120).optional(),
   landmark: z.string().trim().max(120).optional(),
+  payment_method: z.enum(["online", "cod"]).default("online"),
   website: z.string().optional(), // honeypot
   utm_source: z.string().max(200).nullish(),
   utm_medium: z.string().max(200).nullish(),

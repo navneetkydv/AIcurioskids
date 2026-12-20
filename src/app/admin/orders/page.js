@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { STATUS_LABELS, TRANSITIONS } from "@/lib/orderStatus";
 import { formatOrderNo } from "@/lib/book";
 import AdminNav from "@/components/admin/AdminNav";
-
+import { STATUS_LABELS, nextStatuses } from "@/lib/orderStatus";
 
 const TABS = [
-  { value: "paid", label: "To ship" },
+  { value: "to_ship", label: "To ship" },
   { value: "shipped", label: "Shipped" },
   { value: "delivered", label: "Delivered" },
+  { value: "returned", label: "Returned" },
   { value: "pending", label: "Unpaid" },
   { value: "cancelled", label: "Cancelled" },
   { value: "", label: "All" },
@@ -18,8 +18,10 @@ const TABS = [
 const BADGE = {
   pending: "bg-gray-100 text-gray-700",
   paid: "bg-amber-100 text-amber-800",
+  cod: "bg-purple-100 text-purple-800",
   shipped: "bg-blue-100 text-blue-800",
   delivered: "bg-green-100 text-green-800",
+  returned: "bg-orange-100 text-orange-800",
   cancelled: "bg-red-100 text-red-700",
 };
 
@@ -46,8 +48,7 @@ function OrderPanel({ order, onSaved }) {
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState(null);
   const [copied, setCopied] = useState(false);
-
-  const options = [order.status, ...(TRANSITIONS[order.status] || [])];
+  const options = [order.status, ...nextStatuses(order)];
   const markingShipped = status === "shipped" && order.status !== "shipped";
   const cancellingPaid = status === "cancelled" && order.status === "paid";
 
@@ -58,6 +59,7 @@ function OrderPanel({ order, onSaved }) {
     order.address_line2,
     order.landmark && `Landmark: ${order.landmark}`,
     `${order.city}, ${order.state} - ${order.pincode}`,
+    order.payment_method === "cod" && `COD - collect ₹${order.amount_inr}`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -127,9 +129,17 @@ function OrderPanel({ order, onSaved }) {
 
         <div className="text-[var(--color-muted)]">
           <p className="mb-1 font-medium text-[var(--color-body)]">Payment</p>
+          <p className="font-medium text-[var(--color-body)]">
+            {order.payment_method === "cod"
+              ? `Cash on delivery: collect ₹${order.amount_inr.toLocaleString("en-IN")}`
+              : "Paid online (Razorpay)"}
+          </p>
+          {order.payment_method === "cod" && (
+            <p>Book ₹{order.amount_inr - order.cod_fee_inr} + ₹{order.cod_fee_inr} convenience fee</p>
+          )}
           <p className="break-all">Razorpay order: {order.razorpay_order_id || "—"}</p>
           <p className="break-all">Payment ID: {order.razorpay_payment_id || "—"}</p>
-          <p>Paid: {fmtDate(order.paid_at)}</p>
+          <p>{order.payment_method === "cod" ? "Cash collected" : "Paid"}: {fmtDate(order.paid_at)}</p>
           {order.shipped_at && <p>Shipped: {fmtDate(order.shipped_at)}</p>}
           {order.delivered_at && <p>Delivered: {fmtDate(order.delivered_at)}</p>}
         </div>
@@ -190,7 +200,7 @@ function OrderPanel({ order, onSaved }) {
 }
 
 export default function AdminOrdersPage() {
-  const [tab, setTab] = useState("paid");
+  const [tab, setTab] = useState("to_ship");
   const [q, setQ] = useState("");
   const [debouncedQ, setDebouncedQ] = useState("");
   const [page, setPage] = useState(1);
@@ -316,6 +326,9 @@ export default function AdminOrdersPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-medium">₹{o.amount_inr.toLocaleString("en-IN")}</span>
+                  {o.payment_method === "cod" && (
+                    <span className="rounded-full bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-800">COD</span>
+                  )}
                   <StatusBadge status={o.status} />
                 </div>
               </button>

@@ -18,7 +18,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
   const whatsapp =
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "[WhatsApp number]";
-  const email = "hello@aicurioskids.in";
+  const email = "admin@aicurioskids.in";
   const phone = "+91-8800261719";
 
   return (
